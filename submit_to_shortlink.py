@@ -39,8 +39,7 @@ def submit_file(file_path: str, dry_run: bool = True):
         msg = block.create_message()
         expired_at = int(time.time()) + 60 * 60 * 24 * 3 # 3 days
         pathname = block.block_hash
-        print(len("https://x.xx/?d=" + msg))
-        print(f"[{len(fs.HEADER.format(ECHO_SERVER=fs.ECHO_SERVER, payload=msg))}] {fs.HEADER.format(ECHO_SERVER=fs.ECHO_SERVER, payload=msg)} {pathname} -> {msg}")
+        print(f"[{len(fs.format_block(block))}]{pathname} -> {msg}")
         if len("https://x.xx/?d=" + msg) > 300:
             raise Exception("Message too long")
         if not dry_run:
