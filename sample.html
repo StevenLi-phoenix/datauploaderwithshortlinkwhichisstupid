@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Echo HTML Page</title>
+</head>
+<body>
+</body>
+<script>
+    const initData = prompt("Please enter initialization data:");
+    const BASE_URL = "https://2x.nz/";
+    let next = initData;
+    let content = "";
+    
+    async function fetchContent() {
+        while (next != null) {
+            try {
+                const response = await fetch(BASE_URL + next);
+                const json = await response.json();
+                content += json.c;
+                next = json.n;
+                document.body.innerHTML = content;
+            } catch (e) {
+                console.error("Error fetching content:", e);
+                break;
+            }
+        }
+        document.body.innerHTML = content;
+        document.title = content.substring(0, 50);
+        alert("Content displayed successfully");
+    }
+    
+    fetchContent();
+</script>
